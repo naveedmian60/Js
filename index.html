@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+        body { font-family: sans-serif; background-color: #f0f8f0; margin: 0; padding: 20px; }
+        .container { max-width: 900px; margin: auto; background: white; padding: 20px; border: 1px solid #ccc; }
+        h1 { text-align: center; font-size: 1.5rem; }
+        
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 30px; }
+        .box { border: 1px solid #999; padding: 20px; min-height: 150px; }
+        
+        .button-group { display: flex; flex-direction: column; gap: 10px; }
+        button { padding: 10px; background-color: #dc3545; color: white; border: none; cursor: pointer; }
+        button:hover { background-color: #b52a37; }
+        
+        #output { border: 1px solid #999; height: 150px; padding: 10px; overflow-y: auto; background-color: #f9f9f9; }
+        .clear-btn { display: block; margin: 10px auto; padding: 5px 15px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Chapter # 39 - 42 | switch statements & while and do while loops</h1>
+    
+    <div class="grid">
+        <div class="box">
+            <div class="button-group">
+                <button onclick="runIfElse()">if else</button>
+                <button onclick="runSwitch()">switch</button>
+                <button onclick="runWhileLoop()">Keep Asking the Name</button>
+            </div>
+        </div>
+        <div class="box">
+            <div id="output"></div>
+            <button class="clear-btn" onclick="document.getElementById('output').innerHTML = ''">Clear Output</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const outputDiv = document.getElementById("output");
+
+    // Helper to write output
+    function print(text) {
+        outputDiv.innerHTML = text;
+    }
+
+    // 1. If-Else Example
+    function runIfElse() {
+        let score = prompt("Enter your score (0-100):");
+        if (score >= 80) {
+            print("Excellent! You got an A.");
+        } else if (score >= 60) {
+            print("Good job! You passed.");
+        } else {
+            print("Needs improvement. Try again.");
+        }
+    }
+
+    // 2. Switch Statement Example
+    function runSwitch() {
+        let day = prompt("Enter a number (1-3) to see a message:");
+        switch(day) {
+            case "1":
+                print("Today is Monday.");
+                break;
+            case "2":
+                print("Today is Tuesday.");
+                break;
+            case "3":
+                print("Today is Wednesday.");
+                break;
+            default:
+                print("I don't know that day!");
+        }
+    }
+
+    // 3. Do-While Loop Example
+    function runWhileLoop() {
+        let name;
+        // Do-While ensures it runs at least once
+        do {
+            name = prompt("Please enter your name:");
+        } while (name === "" || name === null);
+        
+        print("Hello, " + name + "! Welcome to the loop.");
+    }
+</script>
+
+</body>
+</html>
